@@ -1,0 +1,875 @@
+<div>
+<div class="mysheet">
+<input type="hidden" class="tabstoggle" name="attr_sheetTab" value="0"/>
+<input type="hidden" name="attr_sheetVersion" value="0"/>
+<input name="attr_attribute_query" type="hidden" value="?{Characteristic|Strength,[[@{str_mod}]]|Dexterity,[[@{dex_mod}]]|Constitution,[[@{con_mod}]]|Intelligence,[[@{int_mod}]]|Wisdom,[[@{wis_mod}]]|Charisma,[[@{cha_mod}]]|None, 0}"/>
+<input class="settings-flag" name="attr_edit_flag" type="hidden" value="1"/>
+<input type="hidden" name="attr_sel_melee_hit" value="0"/>
+<input type="hidden" name="attr_sel_melee_dmg" value="0"/>
+<input type="hidden" name="attr_sel_ranged_hit" value="0"/>
+<input type="hidden" name="attr_sel_ranged_dmg" value="0"/>
+
+<div class="flex-row mar-bot">
+    <div class="push-row"/>
+    <span class="align-end">
+        <span>Edit Mode</span>
+        <label class="switch" for="edit_flag">
+            <input type="checkbox" id="edit_flag" name="attr_edit_flag" checked="checked"/>
+            <div class="slider round"></div>
+        </label>
+    </span>
+</div>
+
+<div class="grid w-12 fill bdr mar-bot">
+    <span class="grid-span-3 bdr-right pad-all">
+        <img class="character-portrait w-12" name="attr_character_avatar"/>
+    </span> 
+    <div class="grid-span-9 pad-right pad-top pad-bot">
+        <div class="grid">
+            <label class="font-size-small line-height-10 grid-span-6">Character Name</label>
+            <label class="font-size-small line-height-10 grid-span-6">Occupation</label>
+            <span class="grid-span-6 mar-bot">
+                <input class="fill line-height-18" name="attr_character_name" type="text"/>
+            </span>
+            <span class="grid-span-6 mar-bot">
+                <input class="fill line-height-18" name="attr_occupation" type="text"/>
+            </span>
+
+            <label class="font-size-small line-height-10 grid-span-3">Homeland</label>
+            <label class="font-size-small line-height-10 grid-span-3">Clan</label>
+            <label class="font-size-small line-height-10 grid-span-6">Cults</label>
+            <span class="grid-span-3 mar-bot">
+                <input class="fill line-height-18" name="attr_homeland" type="text"/>
+            </span>
+            <span class="grid-span-3 mar-bot">
+                <input class="fill line-height-18" name="attr_clan" type="text"/>
+            </span>
+            <span class="grid-span-6 mar-bot">
+                <input class="fill line-height-18" name="attr_factions" type="text"/>
+            </span>
+
+            <label class="font-size-small line-height-10 grid-span-12">Demeanor & Appearance</label>
+            <span class="grid-span-12 mar-bot">
+                <input class="fill line-height-18" name="attr_description" type="text"/>
+            </span>
+        </div>
+        
+        <div class="grid mar-bot">&nbsp;</div>
+
+        <div class="grid-14 mar-top">
+            <span class="grid-span-2 text-center">
+                <button type="action" class="link-button" name="act_rollAttribute1">
+                    <h4>STR</h4>
+                </button>
+            </span>
+            <span class="grid-span-2 text-center">
+                <button type="action" class="link-button" name="act_rollAttribute2">
+                    <h4>CON</h4>
+                </button>
+            </span>
+            <span class="grid-span-2 text-center">
+                <button type="action" class="link-button" name="act_rollAttribute3">
+                    <h4>SIZ</h4>
+                </button>
+            </span>
+            <span class="grid-span-2 text-center">
+                <button type="action" class="link-button" name="act_rollAttribute4">
+                    <h4>INT</h4>
+                </button>
+            </span>
+            <span class="grid-span-2 text-center">
+                <button type="action" class="link-button" name="act_rollAttribute5">
+                    <h4>POW</h4>
+                </button>
+            </span>
+            <span class="grid-span-2 text-center">
+                <button type="action" class="link-button" name="act_rollAttribute6">
+                    <h4>DEX</h4>
+                </button>
+            </span>
+            <span class="grid-span-2 text-center">
+                <button type="action" class="link-button" name="act_rollAttribute7">
+                    <h4>CHA</h4>
+                </button>
+            </span>
+
+            <span class="grid-span-2 text-center">
+                <input class="w-6 text-center font-size-large settings-editing" name="attr_attribute1" type="text" value="0"/>
+                <input class="w-6 text-center font-size-large settings-normal" name="attr_attribute1" type="text" value="0" readonly="readonly"/>
+            </span>
+            <span class="grid-span-2 text-center">
+                <input class="w-6 text-center font-size-large settings-editing" name="attr_attribute2" type="text" value="0"/>
+                <input class="w-6 text-center font-size-large settings-normal" name="attr_attribute2" type="text" value="0" readonly="readonly"/>
+            </span>
+            <span class="grid-span-2 text-center">
+                <input class="w-6 text-center font-size-large settings-editing" name="attr_attribute3" type="text" value="0"/>
+                <input class="w-6 text-center font-size-large settings-normal" name="attr_attribute3" type="text" value="0" readonly="readonly"/>
+            </span>
+            <span class="grid-span-2 text-center">
+                <input class="w-6 text-center font-size-large settings-editing" name="attr_attribute4" type="text" value="0"/>
+                <input class="w-6 text-center font-size-large settings-normal" name="attr_attribute4" type="text" value="0" readonly="readonly"/>
+            </span>
+            <span class="grid-span-2 text-center">
+                <input class="w-6 text-center font-size-large settings-editing" name="attr_attribute5" type="text" value="0"/>
+                <input class="w-6 text-center font-size-large settings-normal" name="attr_attribute5" type="text" value="0" readonly="readonly"/>
+            </span>
+            <span class="grid-span-2 text-center">
+                <input class="w-6 text-center font-size-large settings-editing" name="attr_attribute6" type="text" value="0"/>
+                <input class="w-6 text-center font-size-large settings-normal" name="attr_attribute6" type="text" value="0" readonly="readonly"/>
+            </span>
+            <span class="grid-span-2 text-center">
+                <input class="w-6 text-center font-size-large settings-editing" name="attr_attribute7" type="text" value="0"/>
+                <input class="w-6 text-center font-size-large settings-normal" name="attr_attribute7" type="text" value="0" readonly="readonly"//>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="grid buttons mar-bot">
+    <div class="grid-span-3">
+        <input type="radio" name="attr_sheetTab" class="mysheet-sheetpagetab mysheet-sheettab0" value="0" checked="checked"/>
+        <span class="mysheet-sheetpagetab mysheet-sheettab0">Skills</span>
+    </div>
+    <div class="grid-span-3">
+        <input type="radio" name="attr_sheetTab" class="mysheet-sheetpagetab mysheet-sheettab1" value="1"/>
+        <span class="mysheet-sheetpagetab mysheet-sheettab1">Combat</span>
+    </div>
+    <div class="grid-span-3">
+        <input type="radio" name="attr_sheetTab" class="mysheet-sheetpagetab mysheet-sheettab2" value="2"/>
+        <span class="mysheet-sheetpagetab mysheet-sheettab2">Magic</span>
+    </div>
+    <div class="grid-span-3">
+        <input type="radio" name="attr_sheetTab" class="mysheet-sheetpagetab mysheet-sheettab3" value="3"/>
+        <span class="mysheet-sheetpagetab mysheet-sheettab3">Other</span>
+    </div>
+</div>
+
+<div class="grid fill w-12">
+<div class="grid-span-4 bdr">
+    <div class="flex-column mar-bot bdr-bot">
+        <div class="grid pad-all">
+            <span class="grid-span-12 text-center mar-bot">
+                <h4>Attributes</h4>
+            </span>
+            <label class="font-size-small line-height-10 grid-span-7">&nbsp;</label>
+            <label class="font-size-small line-height-10 grid-span-2 text-center">Current</label>
+            <label class="font-size-small line-height-10 grid-span-1">&nbsp;</label>
+            <label class="font-size-small line-height-10 grid-span-2 text-center">Maximum</label>
+
+
+            <span class="grid-span-7 mar-bot">Hit Points:</span>
+            <span class="grid-span-2 mar-bot">
+                <input class="fill line-height-18 text-center" name="attr_lp_cur" type="text" value="0"/>
+            </span>
+            <span class="grid-span-1 text-center"> / </span>
+            <span class="grid-span-2 mar-bot">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_lpmax" type="text" value="0" />
+                <input class="fill line-height-18 text-center settings-normal" name="attr_lpmax" type="text" value="0" readonly="readonly"/>
+            </span>
+
+            <span class="grid-span-7 mar-bot">Healing Rate:</span>
+            <span class="grid-span-2 mar-bot">
+                <input class="fill line-height-18 text-center" name="attr_heal_cur" type="text" value="0"/>
+            </span>
+            <span class="grid-span-1 text-center"> / </span>
+            <span class="grid-span-2 mar-bot">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_healmax" type="text" value="0"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_healmax" type="text" value="0" readonly="readonly"/>
+            </span>
+
+            <span class="grid-span-7 mar-bot">Magic Points:</span>
+            <span class="grid-span-2 mar-bot">
+                <input class="fill line-height-18 text-center" name="attr_pp_cur" type="text" value="0"/>
+            </span>
+            <span class="grid-span-1 text-center"> / </span>
+            <span class="grid-span-2 mar-bot">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_ppmax" type="text" value="0"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_ppmax" type="text" value="0" readonly="readonly"/>
+            </span>
+            
+            <span class="grid-span-7 mar-bot">Movement Rate:</span>
+            <span class="grid-span-2 mar-bot">
+                <input class="fill line-height-18 text-center" name="attr_move_cur" type="text" value="0"/>
+            </span>
+            <span class="grid-span-1 text-center"> / </span>
+            <span class="grid-span-2 mar-bot">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_movemax" type="text" value="0"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_movemax" type="text" value="0" readonly="readonly"/>
+            </span>
+
+            <span class="grid-span-7 mar-bot">Strike Rank:</span>
+            <span class="grid-span-2 mar-bot">
+                <input class="fill line-height-18 text-center" name="attr_sr_cur" type="text" value="0"/>
+            </span>
+            <span class="grid-span-1 text-center"> / </span>
+            <span class="grid-span-2 mar-bot">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_srmax" type="text" value="0"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_srmax" type="text" value="0" readonly="readonly"/>
+            </span>
+
+            <span class="grid-span-7 mar-bot">
+                
+                <button type="action" class="link-button line-height-20" name="act_WeaponBonus">Damage Bonus:</button>
+            </span>
+            <span class="grid-span-5 mar-bot">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_db" type="text" value="0"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_db" type="text" value="+0" readonly="readonly"/>
+            </span>    
+
+            <span class="grid-span-7 mar-bot">
+                <button type="action" class="link-button line-height-20" name="act_SpiritBonus">Spirit Damage:</button>
+            </span>
+            <span class="grid-span-5 mar-bot">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_sdb" type="text" value="0"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_sdb" type="text" value="+0" readonly="readonly"/>
+            </span>
+        </div>
+    </div>
+
+    <div class="flex-column pad-all">
+        <div class="flex-row mar-bot">
+            <span class="grid-span-14 w-12 text-center mar-bot"><h4>Elemental Runes</h4></span>
+        </div>
+        <fieldset class="repeating_skill10cat">
+            <div class="flex-row mar-bot">
+                <input type="text" name="attr_skill_name" class="w-12 line-height-20 settings-editing" />
+                <div class="w-12 settings-normal">
+                    <button type="action" class="link-button line-height-20" name="act_rollSkill">
+                        <span type="text" name="attr_skill_name" />
+                    </button>
+                </div>
+
+                <input class="w-2 mar-left text-center font-size-large settings-editing" name="attr_skill_rank" type="text" value="0" />
+                <input class="w-2 mar-left text-center font-size-large settings-normal" name="attr_skill_rank" type="text" value="0" readonly="readonly"/>
+            </div>
+        </fieldset>
+    </div>
+    
+    <div class="flex-column pad-all">
+        <div class="flex-row mar-bot">
+            <span class="grid-span-14 w-12 text-center mar-bot"><h4>Passions</h4></span>
+        </div>
+        <fieldset class="repeating_skill9cat">
+            <div class="flex-row mar-bot">
+                <input type="text" name="attr_skill_name" class="w-12 line-height-20 settings-editing" />
+                <div class="w-12 settings-normal">
+                    <button type="action" class="link-button line-height-20" name="act_rollSkill">
+                        <span type="text" name="attr_skill_name" />
+                    </button>
+                </div>
+
+                <input class="w-2 mar-left text-center font-size-large settings-editing" name="attr_skill_rank" type="text" value="0" />
+                <input class="w-2 mar-left text-center font-size-large settings-normal" name="attr_skill_rank" type="text" value="0" readonly="readonly"/>
+            </div>
+        </fieldset>
+    </div>
+</div>
+
+<input name="attr_cat1_rank" type="hidden" value="0"/>
+<input name="attr_cat2_rank" type="hidden" value="0"/>
+<input name="attr_cat3_rank" type="hidden" value="0"/>
+<input name="attr_cat4_rank" type="hidden" value="0"/>
+<input name="attr_cat5_rank" type="hidden" value="0"/>
+<input name="attr_cat6_rank" type="hidden" value="0"/>
+<input name="attr_cat7_rank" type="hidden" value="0"/>
+
+<div class="grid-span-8 bdr mysheet-sheettab0-body">
+<div class="grid">
+    <div class="grid-span-6 pad-all">
+        <div class="flex-column">
+            <div class="flex-row mar-bot">
+                <div class="w-12"><h4>Agility (<span type="text" name="attr_cat1_rank" />%)</h4></div>
+            </div>
+            <fieldset class="repeating_skill1cat">
+                <div class="flex-row mar-bot">
+                    <input type="text" name="attr_skill_name" class="w-12 line-height-20 settings-editing" />
+                    <div class="w-12 settings-normal">
+                        <button type="action" class="link-button line-height-20" name="act_rollSkill">
+                            <span type="text" name="attr_skill_name" />
+                        </button>
+                    </div>
+                    <input class="w-3 text-center font-size-large mar-left" name="attr_skill_rank" type="text" value="0" />
+                </div>
+            </fieldset>
+        </div>
+
+        <div class="flex-column settings-editing">&nbsp;</div>
+        <div class="flex-column">
+            <div class="flex-row mar-bot">
+                <div class="w-12"><h4>Communication (<span type="text" name="attr_cat2_rank" />%)</h4></div>
+            </div>
+            <fieldset class="repeating_skill2cat">
+                <div class="flex-row mar-bot">
+                    <input type="text" name="attr_skill_name" class="w-12 line-height-20 settings-editing" />
+                    <div class="w-12 settings-normal">
+                        <button type="action" class="link-button line-height-20" name="act_rollSkill">
+                            <span type="text" name="attr_skill_name" />
+                        </button>
+                    </div>
+                    <input class="w-3 text-center font-size-large mar-left" name="attr_skill_rank" type="text" value="0" />
+                </div>
+            </fieldset>
+        </div>
+
+        <div class="flex-column settings-editing">&nbsp;</div>
+        <div class="flex-column">
+            <div class="flex-row mar-bot">
+                <div class="w-12"><h4>Knowledge (<span type="text" name="attr_cat3_rank" />%)</h4></div>
+            </div>
+            <fieldset class="repeating_skill3cat">
+                <div class="flex-row mar-bot">
+                    <input type="text" name="attr_skill_name" class="w-12 line-height-20 settings-editing" />
+                    <div class="w-12 settings-normal">
+                        <button type="action" class="link-button line-height-20" name="act_rollSkill">
+                            <span type="text" name="attr_skill_name" />
+                        </button>
+                    </div>
+                    <input class="w-3 text-center font-size-large mar-left" name="attr_skill_rank" type="text" value="0" />
+                </div>
+            </fieldset>
+        </div>
+    </div>
+
+<div class="grid-span-6 pad-all">
+
+    <div class="flex-column">
+        <div class="flex-row mar-bot">
+            <div class="w-12"><h4>Magic (<span type="text" name="attr_cat4_rank" />%)</h4></div>
+        </div>
+        <fieldset class="repeating_skill4cat">
+            <div class="flex-row mar-bot">
+                <input type="text" name="attr_skill_name" class="w-12 line-height-20 settings-editing" />
+                <div class="w-12 settings-normal">
+                    <button type="action" class="link-button line-height-20" name="act_rollSkill">
+                        <span type="text" name="attr_skill_name" />
+                    </button>
+                </div>
+                <input class="w-3 text-center font-size-large mar-left" name="attr_skill_rank" type="text" value="0" />
+            </div>
+        </fieldset>
+    </div>
+
+    <div class="flex-column settings-editing">&nbsp;</div>
+    <div class="flex-column">
+        <div class="flex-row mar-bot">
+            <div class="w-12"> <h4>Manipulation (<span type="text" name="attr_cat5_rank" />%)</h4></div>
+        </div>
+        <fieldset class="repeating_skill5cat">
+            <div class="flex-row mar-bot">
+                <input type="text" name="attr_skill_name" class="w-12 line-height-20 settings-editing" />
+                <div class="w-12 settings-normal">
+                    <button type="action" class="link-button line-height-20" name="act_rollSkill">
+                        <span type="text" name="attr_skill_name" />
+                    </button>
+                </div>
+                <input class="w-3 text-center font-size-large mar-left" name="attr_skill_rank" type="text" value="0" />
+            </div>
+        </fieldset>
+    </div>
+
+
+    <div class="flex-column settings-editing">&nbsp;</div>
+    <div class="flex-column">
+        <div class="flex-row mar-bot">
+            <div class="w-12"> <h4>Perception (<span type="text" name="attr_cat6_rank" />%)</h4></div>
+        </div>
+        <fieldset class="repeating_skill6cat">
+            <div class="flex-row mar-bot">
+                <input type="text" name="attr_skill_name" class="w-12 line-height-20 settings-editing" />
+                <div class="w-12 settings-normal">
+                    <button type="action" class="link-button line-height-20" name="act_rollSkill">
+                        <span type="text" name="attr_skill_name" />
+                    </button>
+                </div>
+                <input class="w-3 text-center font-size-large mar-left" name="attr_skill_rank" type="text" value="0" />
+            </div>
+        </fieldset>
+    </div>
+
+
+    <div class="flex-column settings-editing">&nbsp;</div>
+    <div class="flex-column">
+        <div class="flex-row mar-bot">
+            <div class="w-12"> <h4>Stealth (<span type="text" name="attr_cat7_rank" />%)</h4></div>
+        </div>
+        <fieldset class="repeating_skill7cat">
+            <div class="flex-row mar-bot">
+                <input type="text" name="attr_skill_name" class="w-12 line-height-20 settings-editing" />
+                <div class="w-12 settings-normal">
+                    <button type="action" class="link-button line-height-20" name="act_rollSkill">
+                        <span type="text" name="attr_skill_name" />
+                    </button>
+                </div>
+                <input class="w-3 text-center font-size-large mar-left" name="attr_skill_rank" type="text" value="0" />
+            </div>
+        </fieldset>
+    </div>
+</div>
+</div>
+</div>
+
+<div class="grid-span-8 bdr mysheet-sheettab1-body">
+
+    <div class="grid pad-all mar-bot">
+        <span class="grid-span-12 text-center mar-bot"><h4>Attacks</h4></span>
+        <label class="font-size-small line-height-10 grid-span-6">Name</label>
+        <label class="font-size-small line-height-10 grid-span-1 text-center">%</label>
+        <label class="font-size-small line-height-10 grid-span-3 text-center">Damage</label>
+        <label class="font-size-small line-height-10 grid-span-1 text-center">SR</label>
+        <label class="font-size-small line-height-10 grid-span-1">&nbsp;</label>
+        
+        <span class="grid-span-6 mar-bot"><input type="text" class="fill line-height-18" name="attr_weap1_name"/> </span>
+        <span class="grid-span-1"><input type="text" class="fill line-height-18 text-center" name="attr_weap1_hit" value="0"/> </span>
+        <span class="grid-span-3"> <input type="text" class="fill line-height-18 text-center" name="attr_weap1_dmg" value="0"/> </span>
+        <span class="grid-span-1"> <input type="text" class="fill line-height-18 text-center" name="attr_weap1_sr"/></span>
+        <span class="grid-span-1 text-right"><button type="action" class="line-height-18 w-9 btn roll-button" name="act_rollWeap1"/> </span>
+
+        <span class="grid-span-6 mar-bot"><input type="text" class="fill line-height-18" name="attr_weap2_name"/> </span>
+        <span class="grid-span-1"><input type="text" class="fill line-height-18 text-center" name="attr_weap2_hit" value="0"/> </span>
+        <span class="grid-span-3"> <input type="text" class="fill line-height-18 text-center" name="attr_weap2_dmg" value="0"/> </span>
+        <span class="grid-span-1"> <input type="text" class="fill line-height-18 text-center" name="attr_weap2_sr"/></span>
+        <span class="grid-span-1 text-right"><button type="action" class="line-height-18 w-9 btn roll-button" name="act_rollWeap2"/> </span>
+
+        <span class="grid-span-6 mar-bot"><input type="text" class="fill line-height-18" name="attr_weap3_name"/> </span>
+        <span class="grid-span-1"><input type="text" class="fill line-height-18 text-center" name="attr_weap3_hit" value="0"/> </span>
+        <span class="grid-span-3"> <input type="text" class="fill line-height-18 text-center" name="attr_weap3_dmg" value="0"/> </span>
+        <span class="grid-span-1"> <input type="text" class="fill line-height-18 text-center" name="attr_weap3_sr"/></span>
+        <span class="grid-span-1 text-right"><button type="action" class="line-height-18 w-9 btn roll-button" name="act_rollWeap3"/> </span>
+
+        <span class="grid-span-6 mar-bot"><input type="text" class="fill line-height-18" name="attr_weap4_name"/> </span>
+        <span class="grid-span-1"><input type="text" class="fill line-height-18 text-center" name="attr_weap4_hit" value="0"/> </span>
+        <span class="grid-span-3"> <input type="text" class="fill line-height-18 text-center" name="attr_weap4_dmg" value="0"/> </span>
+        <span class="grid-span-1"> <input type="text" class="fill line-height-18 text-center" name="attr_weap4_sr"/></span>
+        <span class="grid-span-1 text-right"><button type="action" class="line-height-18 w-9 btn roll-button" name="act_rollWeap4"/> </span>
+
+        <span class="grid-span-6 mar-bot"><input type="text" class="fill line-height-18" name="attr_weap5_name"/> </span>
+        <span class="grid-span-1"><input type="text" class="fill line-height-18 text-center" name="attr_weap5_hit" value="0"/> </span>
+        <span class="grid-span-3"> <input type="text" class="fill line-height-18 text-center" name="attr_weap5_dmg" value="0"/> </span>
+        <span class="grid-span-1"> <input type="text" class="fill line-height-18 text-center" name="attr_weap5_sr"/></span>
+        <span class="grid-span-1 text-right"><button type="action" class="line-height-18 w-9 btn roll-button" name="act_rollWeap5"/> </span>
+
+    </div>
+    <div class="grid pad-all mar-bot">
+        <span class="grid-span-12 text-center mar-bot"><h4>Hit Locations</h4></span>
+        <label class="font-size-small line-height-10 grid-span-2">Location</label>
+        <label class="font-size-small line-height-10 grid-span-10">Defense</label>
+
+        <span class="grid-span-2 mar-bot">Right Leg:</span>
+        <span class="grid-span-10"><input type="text" class="fill line-height-18" name="attr_armor1_defense"/></span>
+
+        <span class="grid-span-2 mar-bot">Left Leg:</span>
+        <span class="grid-span-10"><input type="text" class="fill line-height-18" name="attr_armor2_defense"/></span>
+
+        <span class="grid-span-2 mar-bot">Abdomen:</span>
+        <span class="grid-span-10"><input type="text" class="fill line-height-18" name="attr_armor3_defense"/></span>
+
+        <span class="grid-span-2 mar-bot">Chest:</span>
+        <span class="grid-span-10"><input type="text" class="fill line-height-18" name="attr_armor4_defense"/></span>
+
+        <span class="grid-span-2 mar-bot">Right Arm:</span>
+        <span class="grid-span-10"><input type="text" class="fill line-height-18" name="attr_armor5_defense"/></span>
+
+        <span class="grid-span-2 mar-bot">Left Arm:</span>
+        <span class="grid-span-10"><input type="text" class="fill line-height-18" name="attr_armor6_defense"/></span>
+
+        <span class="grid-span-2 mar-bot">Head:</span>
+        <span class="grid-span-10"><input type="text" class="fill line-height-18" name="attr_armor7_defense"/></span>
+    </div>
+</div>
+
+<div class="grid-span-8 bdr mysheet-sheettab2-body">
+    <div class="grid-14 pad-all">
+        <span class="grid-span-14 text-center mar-bot"><h4>Forms & Powers</h4></span>
+        <span class="grid-span-5 mar-bot">
+                <button type="action" class="link-button" name="act_rollForm1">Human</button>
+            </span>
+        <span class="grid-span-1">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_form1" type="text" value="50"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_form1" type="text" readonly="readonly"/>
+            </span>
+        <span class="grid-span-2 text-center">/</span>
+        <span class="grid-span-5 mar-bot">
+                <button type="action" class="link-button" name="act_rollForm2">Beast</button>
+            </span>
+        <span class="grid-span-1">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_form2" type="text" value="50"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_form2" type="text" readonly="readonly"/>
+            </span>
+
+        <span class="grid-span-5 mar-bot">
+                <button type="action" class="link-button" name="act_rollForm3">Fertility</button>
+            </span>
+        <span class="grid-span-1">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_form3" type="text" value="50"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_form3" type="text" readonly="readonly"/>
+            </span>
+        <span class="grid-span-2 text-center">/</span>
+        <span class="grid-span-5 mar-bot">
+                <button type="action" class="link-button" name="act_rollForm4">Death</button>
+            </span>
+        <span class="grid-span-1">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_form4" type="text" value="50"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_form4" type="text" readonly="readonly"/>
+            </span>
+
+        <span class="grid-span-5 mar-bot">
+                <button type="action" class="link-button" name="act_rollForm5">Harmony</button>
+            </span>
+        <span class="grid-span-1">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_form5" type="text" value="50"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_form5" type="text" readonly="readonly"/>
+            </span>
+        <span class="grid-span-2 text-center">/</span>
+        <span class="grid-span-5 mar-bot">
+                <button type="action" class="link-button" name="act_rollForm6">Disorder</button>
+            </span>
+        <span class="grid-span-1">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_form6" type="text" value="50"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_form6" type="text" readonly="readonly"/>
+            </span>
+
+        <span class="grid-span-5 mar-bot">
+                <button type="action" class="link-button" name="act_rollForm7">Truth</button>
+            </span>
+        <span class="grid-span-1">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_form7" type="text" value="50"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_form7" type="text" readonly="readonly"/>
+            </span>
+        <span class="grid-span-2 text-center">/</span>
+        <span class="grid-span-5 mar-bot">
+                <button type="action" class="link-button" name="act_rollForm8">Illusion</button>
+            </span>
+        <span class="grid-span-1">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_form8" type="text" value="50"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_form8" type="text" readonly="readonly"/>
+            </span>
+
+        <span class="grid-span-5 mar-bot">
+                <button type="action" class="link-button" name="act_rollForm9">Stasis</button>
+            </span>
+        <span class="grid-span-1">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_form9" type="text" value="50"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_form9" type="text" readonly="readonly"/>
+            </span>
+        <span class="grid-span-2 text-center">/</span>
+        <span class="grid-span-5 mar-bot">
+                <button type="action" class="link-button" name="act_rollForm10">Movement</button>
+            </span>
+        <span class="grid-span-1">
+                <input class="fill line-height-18 text-center settings-editing" name="attr_form10" type="text" value="50"/>
+                <input class="fill line-height-18 text-center settings-normal" name="attr_form10" type="text" readonly="readonly"/>
+            </span>
+
+        <span class="grid-span-14 mar-bot">&nbsp;</span>
+        <span class="grid-span-14 text-center mar-bot"><h4>Spells</h4></span>
+        <label class="font-size-small line-height-10 grid-span-12">Name</label>
+        <label class="font-size-small line-height-10 grid-span-2 text-center">MP</label>
+        <div class="grid-span-14">
+            <fieldset class="repeating_spell1">
+                <div class="grid-14 mar-bot">
+                    <span class="grid-span-12">
+                        <input type="text" name="attr_spell_name" class="fill line-height-20 settings-editing" />
+                        <input type="text" name="attr_spell_name" class="fill line-height-20 settings-normal" readonly="readonly" />
+                    </span>
+                    <span class="grid-span-2">
+                        <input class="fill text-center line-height-20 settings-editing" name="attr_spell_pts" type="text" value="0" />
+                        <input class="fill text-center line-height-20 settings-normal" name="attr_spell_pts" type="text" value="0" readonly="readonly"/>
+                    </span>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<div class="grid-span-8 bdr mysheet-sheettab3-body">
+    <div class="grid pad-all">
+        <span class="grid-span-12 text-center mar-bot">
+            <h4>Holdings & Income</h4>
+        </span>
+        <div class="grid-span-12">
+            <textarea class="w-12" name="attr_holdings" class="font-size-sm line-height-10" rows="10"></textarea>
+        </div>
+    </div>
+    <div class="grid pad-all">
+        <span class="grid-span-12 text-center mar-bot">
+            <h4>Family History</h4>
+        </span>
+        <label class="font-size-small line-height-10 grid-span-1 text-center">Year</label>
+        <label class="font-size-small line-height-10 grid-span-11">Event</label>
+
+        <div class="grid-span-12">
+            <fieldset class="repeating_history1">
+                <div class="grid mar-bot">
+                    <span class="grid-span-1 text-center">
+                        <input type="text" name="attr_hist_year" class="fill line-height-20 text-center settings-editing"/>
+                        <input type="text" name="attr_hist_year" class="fill line-height-20 text-center settings-normal" readonly="readonly"/>
+                    </span>
+                    <span class="grid-span-11">
+                        <input type="text" name="attr_hist_event" class="w-12 line-height-20 settings-editing"/>
+                        <input type="text" name="attr_hist_event" class="w-12 line-height-20 settings-normal" readonly="readonly"/>
+                    </span>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+
+<div class="grid-span-12">
+    <div class="grid pad-all bdr mar-top">
+        <label class="font-size-small line-height-10 grid-span-12">Notes</label>
+        <div class="grid-span-12">
+            <textarea class="w-12" name="attr_notes" class="font-size-sm line-height-10" rows="6"></textarea>
+        </div>
+    </div>
+</div>
+
+
+</div>
+</div>
+</div>
+
+<rolltemplate class="sheet-rolltemplate-5eDefault">
+    <div class="rt-card sheet-rt-card">
+        <table class="main-content">
+            {{#rollname}}
+            <tr>
+                <th colspan="3">
+                    {{rollname}}
+                </th>
+            </tr>
+            {{#r1}}
+            <tr>
+                <td>Target</td>
+                <td>{{tn1}}</td>
+            </tr>
+            <tr>
+                <td>Roll</td>
+                <td>{{r1}}</td>
+            </tr>
+            {{/r1}}
+            {{#dmg}}
+            <tr>
+                <td>Damage</td>
+                <td>{{dmg}}</td>
+            </tr>
+            {{/dmg}}
+            {{#loc}}
+            <tr>
+                <td>Location</td>
+                <td>
+                    {{#rollBetween() loc 1 4}}Right Leg{{/rollBetween() loc 1 4}}
+                    {{#rollBetween() loc 5 8}}Left Leg{{/rollBetween() loc 5 8}}
+                    {{#rollBetween() loc 9 11}}Abdomen{{/rollBetween() loc 9 11}}
+                    {{#rollBetween() loc 12}}Chest{{/rollBetween() loc 12}}
+                    {{#rollBetween() loc 13 15}}Right Arm{{/rollBetween() loc 13 15}}
+                    {{#rollBetween() loc 16 18}}Left Arm{{/rollBetween() loc 16 18}}
+                    {{#rollBetween() loc 19 20}}Head{{/rollBetween() loc 19 20}}
+                </td>
+            </tr>
+            {{/loc}}
+            {{#r1}}
+            <tr>
+                <td colspan="2">
+                    {{#rollTotal() r1 100}}Fumble{{/rollTotal() r1 100}}
+                    {{#^rollTotal() r1 100}}
+                        {{#rollGreater() r1 tn1}}Failure{{/rollGreater() r1 tn1}}
+                        {{#^rollGreater() r1 tn1}}{{#rollGreater() r1 tn2}}Success{{/rollGreater() r1 tn2}}{{/^rollGreater() r1 tn1}}
+                        {{#^rollGreater() r1 tn2}}{{#rollGreater() r1 tn3}}Special Success{{/rollGreater() r1 tn3}}{{/^rollGreater() r1 tn2}}
+                        {{#^rollGreater() r1 tn3}}Critical Success{{/^rollGreater() r1 tn3}}
+                    {{/^rollTotal() r1 100}}
+                </td>
+            </tr>
+            {{/r1}}
+            
+            {{/rollname}}
+        </table>
+    </div>
+</rolltemplate>
+<script type="text/worker">
+
+const stats = ['attribute1', 'attribute2', 'attribute3', 'attribute4', 'attribute5', 'attribute6', 'attribute7'];
+const stat_names = ['Strength', 'Constitution', 'Size', 'Intelligence', 'Power', 'Dexterity', 'Charisma'];
+const stat_changes = stats.map(x => `change:${x}`).join(' ');
+
+const forms = ['form1', 'form2', 'form3', 'form4', 'form5', 'form6', 'form7', 'form8', 'form9', 'form10'];
+const form_names = ['Human','Beast', 'Fertility', 'Death', 'Harmony', 'Disorder', 'Truth', 'Illusion', 'Stasis', 'Movement'];
+const form_changes = forms.map(x => `change:${x}`).join(' ');
+
+const calc_bonus_small = (value) =>
+{
+    if(value <= 4)
+    {
+        return -5;
+    }
+    else if(value >= 17 && value <= 20)
+    {
+        return 5;
+    }
+    else if(value > 20)
+    {
+        return 5 + Math.floor((base - 20) / 4) * 5;
+    }
+    return 0;
+};
+
+const calc_bonus_large = (value) =>
+{
+    if(value <= 4)
+    {
+        return -10;
+    }
+    else if(value <= 8)
+    {
+        return -5;
+    }
+    else if(value >= 13 && value <= 16)
+    {
+        return 5;
+    }
+    else if(value >= 17 && value <= 20)
+    {
+        return 10;
+    }
+    else if(value > 20)
+    {
+        return 10 + Math.floor((base - 20) / 4) * 5;
+    }
+    return 0;
+};
+
+const makeRoll = (name, target, extra = null, loc = null) => {
+    const base = Math.min(target, 95);
+    const special = Math.floor(target / 5);
+    const critical = Math.max(Math.floor(target / 20), 1);
+    let   roll = `&{template:5eDefault} {{rollname=${name}}} {{r1=[[1d100cs0cf1000]]}} {{tn1=[[${base}]]}} {{tn2=[[${special}]]}} {{tn3=[[${critical}]]}}`;
+    
+    if(extra) 
+    {
+        roll += ` {{dmg=[[${extra}]]}}`;
+    }
+    
+    if(loc) 
+    {
+        roll += ` {{loc=[[${loc}]]}}`;
+    }
+    
+    startRoll(roll, (results) => finishRoll(results.rollId));
+};
+
+stats.forEach((stat,index) => {
+    on(`clicked:roll${stat}`, (info) => getAttrs([`${stat}`], (values) => {
+        const rank = parseInt(values[stat]) * 5;
+        const name = `${stat_names[index]} Check`;
+        makeRoll(name, rank);
+    }));
+});
+
+
+forms.forEach((stat,index) => {
+    on(`clicked:roll${stat}`, (info) => getAttrs([`${stat}`], (values) => {
+        const rank = parseInt(values[stat]);
+        const name = `${form_names[index]} Rune`;
+        makeRoll(name, rank);
+    }));
+});
+
+on(`${stat_changes} sheet:opened`, (info) => getAttrs(stats, (values) => {
+    const str = Math.floor(parseInt(values["attribute1"]));
+    const con = Math.floor(parseInt(values["attribute2"]));
+    const siz = Math.floor(parseInt(values["attribute3"]));
+    const int = Math.floor(parseInt(values["attribute4"]));
+    const pow = Math.floor(parseInt(values["attribute5"]));
+    const dex = Math.floor(parseInt(values["attribute6"]));
+    const cha = Math.floor(parseInt(values["attribute7"]));
+    
+    let results = {};
+    results["cat1_rank"] = calc_bonus_small(str) - calc_bonus_small(siz) + calc_bonus_large(dex) + calc_bonus_small(pow);
+    results["cat2_rank"] = calc_bonus_small(int) + calc_bonus_small(pow) + calc_bonus_large(cha);
+    results["cat3_rank"] = calc_bonus_large(int) + calc_bonus_small(pow);
+    results["cat4_rank"] = calc_bonus_large(pow) + calc_bonus_small(cha);
+    results["cat5_rank"] = calc_bonus_small(str) + calc_bonus_large(dex) + calc_bonus_large(int) + calc_bonus_small(pow);
+    results["cat6_rank"] = calc_bonus_large(int) + calc_bonus_small(pow);
+    results["cat7_rank"] = calc_bonus_large(dex) - calc_bonus_large(siz) + calc_bonus_large(int) + calc_bonus_small(pow);
+    setAttrs(results);
+}));
+
+on(`${form_changes}`, info => {
+    const index = forms.indexOf(info.sourceAttribute);
+    const otherIndex = index % 2 === 0 ? index + 1 : index - 1;
+    const name = forms[index];
+    const otherName = forms[otherIndex];
+
+    getAttrs([name, otherName], values =>
+    {
+        const value = Math.min(Math.max(parseInt(info.newValue) ?? 0, 0), 100);
+        const otherValue = 100 - value;
+
+        const modified = parseInt(values[name]) != value;
+        const otherModified = parseInt(values[otherName]) != otherValue;
+
+        if(modified || otherModified)
+        {
+            let results = {};
+
+            if(modified)
+            {
+                results[name] = value;
+            }
+
+            if(otherModified)
+            {
+                results[otherName] = otherValue;
+            }
+
+            setAttrs(results);
+        }
+    });
+});
+
+[1,2,3,4,5].map(x => `weap${x}`).forEach((stat,index) => {
+
+    on(`clicked:roll${stat}`, (info) => getAttrs([`${stat}_hit`,`${stat}_dmg`,`${stat}_name`,`db`], (values) => {
+        const rank = parseInt(values[`${stat}_hit`]);
+        const name = values[`${stat}_name`] + " Attack";
+        const damage = values[`${stat}_dmg`]  + values[`db`];
+        makeRoll(name, rank, damage, "1d20");
+    }));
+});
+
+[1,2,3,4,5,6,7].map(x => `cat${x}`).forEach((stat,index) => {
+    on(`clicked:roll${stat}`, (info) => getAttrs([`${stat}_rank`,`${stat}_name`], (values) => {
+        const rank = parseInt(values[`${stat}_rank`]);
+        const name = values[`${stat}_name`]
+        makeRoll(name, rank);
+    }));
+});
+
+on(`clicked:WeaponBonus`, (info) => {
+    const roll = `&{template:5eDefault} {{rollname=Damage Bonus}} {{dmg=[[@{db}]]}}`;
+    startRoll(roll, (results) => finishRoll(results.rollId));
+});
+
+on(`clicked:SpiritBonus`, (info) => {
+    const roll = `&{template:5eDefault} {{rollname=Spirit Damage}} {{dmg=[[@{sdb}]]}}`;
+    startRoll(roll, (results) => finishRoll(results.rollId));
+});
+
+[1,2,3,4,5,6,7,8,9,10].map(x => `skill${x}`).forEach(cat => {
+    on(`clicked:repeating_${cat.toLowerCase()}cat`, (info) => {
+        const stat = info.sourceAttribute;
+        const name_stat = `${stat}_skill_name`;
+        const rank_stat = `${stat}_skill_rank`;
+
+        getAttrs([rank_stat, name_stat], (values) => {
+            const name = values[name_stat];
+            const rank = parseInt(values[rank_stat]);
+
+            makeRoll(name, rank);
+        });
+    });
+
+});
+
+
+</script>
