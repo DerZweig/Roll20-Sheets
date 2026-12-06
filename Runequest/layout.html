@@ -790,7 +790,7 @@ on(`${stat_changes} sheet:opened`, (info) => getAttrs(stats, (values) => {
     results["cat4_rank"] = calc_bonus_large(pow) + calc_bonus_small(cha);
     results["cat5_rank"] = calc_bonus_small(str) + calc_bonus_large(dex) + calc_bonus_large(int) + calc_bonus_small(pow);
     results["cat6_rank"] = calc_bonus_large(int) + calc_bonus_small(pow);
-    results["cat7_rank"] = calc_bonus_large(dex) - calc_bonus_large(siz) + calc_bonus_large(int) + calc_bonus_small(pow);
+    results["cat7_rank"] = calc_bonus_large(dex) - calc_bonus_large(siz) + calc_bonus_large(int) - calc_bonus_small(pow);
     setAttrs(results);
 }));
 
